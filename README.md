@@ -19,14 +19,19 @@ the privacy page in sync if analytics settings or collected data change.
 
 Open with a static web server, for example `python3 -m http.server 8000`, then visit `/quiz.html`. No build step or package installation is required. GitHub Pages serves the repository root.
 
-## Daily Public History
+## Public Milestones
 
-Maintain `updates.html` with newest dated entries first (Asia/Novokuznetsk).
-Update the date navigation alongside each entry. Merge updates for the same date
-instead of creating duplicate entries. Preserve previous entries and past plans.
-Only verified, deployed changes belong under completed work. Clearly separate
-testing, future directions and tentative next-day plans. Do not invent releases
-or present payment preparation as enabled payment acceptance.
+Maintain `updates.html` as a short history of major milestones, newest first
+(Asia/Novokuznetsk), not a daily changelog. Publish meaningful module launches,
+complete user workflows and completed transitions between systems. Routine fixes,
+tests, driver work, incident recovery and individual reconciliations are not news.
+Do not add empty-day entries or require next-day plans. Update milestone navigation
+alongside each entry and expand an existing milestone instead of repeating it.
+The daily records removed in the November 30 editorial revision remain in Git.
+Only verified deployed results belong in completed milestones; clearly label
+pilots, preparation and future directions. Do not invent releases or present
+payment preparation as enabled payment acceptance. Announce retirement of the
+old accounting exchange only after confirmed completion.
 Publish no personal records, account numbers, financial totals, credentials,
 private addresses or operational logs. Keep the homepage history link compact.
 Before publishing, check page links, mobile layout and the existing resident guide.
