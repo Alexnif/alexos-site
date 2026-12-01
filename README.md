@@ -14,8 +14,8 @@ the privacy page in sync if analytics settings or collected data change.
 ## Qualification quiz
 
 `quiz.html` is a browser-local training tool linked from the staff section.
-`quiz-questions.js` contains the 196-question bank, the educational answer key, source links, and review flags. The bank was reviewed on 2026-10-19.
-`quiz.js` provides training, a 100-question / 120-minute practice exam, the full bank, an answer reference, and disputed-question review. Sixteen flagged questions are excluded from scored practice; this is not the official GZhI answer key. Progress is stored only in localStorage (`alexos.mkd-quiz.v1`), and the quiz makes no network requests for answers.
+`quiz-questions.js` contains 196 questions. On 2026-12-01 all answers were compared by option text with https://roskvartal.ru/licensing/test. Changed keys: 41, 45, 68, 79, 80, 103, 120, 139, 146. This is a training key, not the official GZhI key.
+`quiz.js` samples the full bank for a 100-question / 120-minute practice exam. Review flags select the reading list, not scoring exclusions. Progress stays in localStorage; a key revision invalidates attempts from the previous revision. No network request is needed to score answers.
 
 Open with a static web server, for example `python3 -m http.server 8000`, then visit `/quiz.html`. No build step or package installation is required. GitHub Pages serves the repository root.
 

@@ -3,9 +3,9 @@
     const $ = id => root.querySelector('#mq-' + id);
     const data = window.AlexOSQuizQuestions;
     const bank = new Map(data.map(q => [q.id, q]));
-    const scored = data.filter(q => !q.review).map(q => q.id);
+    const scored = data.map(q => q.id);
     const disputed = data.filter(q => q.review).map(q => q.id);
-    const SCHEMA = 'mkd-196-20261019-v1';
+    const SCHEMA = 'mkd-196-20261201-v2';
     let session = null;
     let screen = 'menu';
     const labels = {train:'Тренировка', exam:'Пробный экзамен', all:'Весь перечень', review:'Спорные вопросы', key:'Ответы и пояснения', mistakes:'Повторение ошибок'};
@@ -25,7 +25,6 @@
       let correct=0, wrong=0, unanswered=0, total=0, reviewed=0;
       for (const id of session.ids) {
         const q=bank.get(id), a=session.choices[id];
-        if (q.review) { if(session.checked[id]||session.done) reviewed++; continue; }
         total++;
         if (a === undefined) unanswered++;
         else if(q.a.includes(a)) correct++;
@@ -52,7 +51,7 @@
       screen='session';save();draw();
     }
     function menuInfo() {
-      const messages={train:'Ответ и пояснение после каждого вопроса. 20 вопросов из 180 с учебным ключом.',exam:'100 вопросов из 180 без спорных. Порог — 85 правильных; ответы и разбор появятся после завершения.',all:'Все исходные вопросы по порядку. 16 спорных вопросов доступны для разбора без оценки.',key:'Учебный ключ, пояснение и ссылка на норму для каждого вопроса. В спорных вопросах — правовой ориентир вместо оценки.',review:'16 неоднозначных вопросов: варианты, правовая оценка и ссылка на норму. Без выставления баллов.'};
+      const messages={train:'20 вопросов из полного перечня. После ответа доступен разбор.',exam:'100 случайных вопросов. Для сдачи нужно 85 правильных ответов.',all:'Все вопросы по порядку.',key:'Ответы и источники по всем вопросам.',review:'Неоднозначные формулировки и исправленные ответы.'};
       $('mode-info').textContent=messages[$('mode').value];
       $('resume').hidden=!session;
       $('resume').textContent=session?.done?'Открыть результат':'Продолжить начатое';
@@ -70,11 +69,10 @@
       if(!show)return;
       const title=document.createElement('div');
       const choice=session.choices[q.id];
-      if(q.review) title.textContent=q.a.length?'Без оценки · правовой ориентир — вариант '+(q.a[0]+1):'Без оценки · полностью корректного варианта нет';
-      else if(choice===undefined)title.textContent=(session.mode==='key'?'Учебный ключ · вариант ':'Ответ не выбран · правильный вариант ')+(q.a[0]+1);
+      if(choice===undefined)title.textContent='Учебный ключ · вариант '+(q.a[0]+1);
       else {const good=q.a.includes(choice);title.textContent=good?'Верно':'Неверно · правильный вариант '+(q.a[0]+1);title.className=good?'mq-good':'text-destructive';}
       el.append(title);
-      if(!q.review && q.a.length){const answer=document.createElement('div');answer.textContent='Правильный ответ: '+q.o[q.a[0]];el.append(answer);}
+      const answer=document.createElement('div');answer.textContent='Ответ тренажёра: '+q.o[q.a[0]];el.append(answer);
       const note=document.createElement('div');note.textContent=q.explain;el.append(note);
       const a=document.createElement('a');a.href=q.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=q.cite;a.className='text-small';el.append(a);
     }
@@ -89,7 +87,7 @@
       const p=Math.round(processed/session.ids.length*100);
       $('progress').setAttribute('aria-valuenow',String(p));$('bar').style.width=p+'%';
       $('clock').hidden=session.mode!=='exam';tick();
-      $('tag').textContent='№ '+q.id+' в официальном перечне'+(q.review?' · спорная формулировка, без оценки':'');
+      $('tag').textContent='№ '+q.id+' в официальном перечне'+(q.review?' · особый разбор':'');
       $('question').textContent=q.q;
       const options=$('options');options.replaceChildren();
       const locked=session.done || session.mode==='review' || session.mode==='key' || (session.mode!=='exam'&&session.checked[q.id]);
@@ -102,10 +100,10 @@
       });
       const jump=session.mode==='all'||session.mode==='review'||session.mode==='key'||session.done;
       $('jump-wrap').hidden=!jump;
-      if(jump){$('jump').replaceChildren();for(const id of session.ids){const op=document.createElement('option');op.value=String(id);op.textContent='№ '+id+(bank.get(id).review?' · без оценки':'');op.selected=id===q.id;$('jump').append(op);}}
+      if(jump){$('jump').replaceChildren();for(const id of session.ids){const op=document.createElement('option');op.value=String(id);op.textContent='№ '+id;op.selected=id===q.id;$('jump').append(op);}}
       $('check').hidden=session.mode==='exam'||session.mode==='review'||session.mode==='key'||session.done||!!session.checked[q.id];
-      $('check').textContent=q.review?'Показать разбор':'Проверить ответ';
-      $('check').disabled=!q.review&&session.choices[q.id]===undefined;
+      $('check').textContent='Проверить ответ';
+      $('check').disabled=session.choices[q.id]===undefined;
       $('prev').disabled=session.pos===0;
       $('next').disabled=session.pos===session.ids.length-1;
       $('finish').hidden=session.mode==='key'||session.mode==='review';
@@ -114,13 +112,13 @@
     }
     function mistakes() {
       if(!session)return [];
-      return session.ids.filter(id=>!bank.get(id).review&&!bank.get(id).a.includes(session.choices[id]));
+      return session.ids.filter(id=>!bank.get(id).a.includes(session.choices[id]));
     }
     function drawResult() {
       const c=counts();const failed=mistakes();
       $('result-title').textContent=session.mode==='exam'?(c.correct>=85?'Учебный экзамен сдан':'Учебный экзамен не сдан'):'Результат';
       $('result-score').textContent=c.total?'Правильных ответов: '+c.correct+' из '+c.total+' · '+Math.round(c.correct/c.total*100)+'%':'Разбор спорных вопросов завершён';
-      $('result-detail').textContent=c.total?'Ошибок: '+c.wrong+' · пропусков: '+c.unanswered+(session.ids.some(id=>bank.get(id).review)?' · спорные вопросы не учитываются':''):'Все 16 вопросов требуют внимательного чтения нормы и уточнения формулировки.';
+      $('result-detail').textContent='Ошибок: '+c.wrong+' · пропусков: '+c.unanswered;
       $('repeat').hidden=!failed.length;
       $('view-answers').textContent=c.total?'Посмотреть ответы':'Вернуться к разбору';
       $('mistake-wrap').hidden=!failed.length;
