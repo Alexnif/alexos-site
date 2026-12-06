@@ -4,6 +4,14 @@ Static public landing page for `alexos.ru`.
 
 It contains no application code, database connection, resident data, or API credentials.
 
+## Seasonal Styling
+
+`new-year.css` adds a seasonal accent to the public site headers and the winter
+hero on the homepage. The original hero and shared stylesheet stay in place.
+To switch back, remove the `new-year.css` links and restore the homepage hero
+preload to `assets/alexos-hero-future.png`. The seasonal greeting stays hidden
+without the stylesheet. The MAX mini-app entry is not themed.
+
 ## Public-site analytics
 
 Yandex Metrica is loaded only after an explicit visitor choice on the public

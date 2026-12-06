@@ -1,0 +1,120 @@
+:root {
+  --winter-gold: #ffda98;
+  --winter-rule: linear-gradient(90deg, #eebd69 0%, #7dcaea 19%, transparent 64%);
+  --winter-star: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+}
+
+.site-header,
+.atlas-header {
+  border-image: var(--winter-rule) 1;
+}
+
+.site-header .brand,
+.atlas-brand {
+  position: relative;
+}
+
+.site-header .brand::after,
+.atlas-brand::after,
+.new-year-greeting span {
+  background-color: var(--winter-gold);
+  clip-path: var(--winter-star);
+}
+
+.site-header .brand::after,
+.atlas-brand::after {
+  position: absolute;
+  inset: .14em -.42em auto auto;
+  width: .43em;
+  height: .43em;
+  content: "";
+  pointer-events: none;
+}
+
+.hero {
+  background-image: url("assets/alexos-hero-snegurochka.jpg");
+}
+
+.new-year-greeting {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 16px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255, 218, 152, .36);
+  color: var(--winter-gold);
+  font-size: .92rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.new-year-greeting span {
+  flex: 0 0 11px;
+  height: 11px;
+}
+
+@media (max-width: 680px) {
+  .site-header-home {
+    padding-block: 12px;
+    row-gap: 8px;
+  }
+
+  .site-header-home .nav-dropdown {
+    border: 0;
+  }
+
+  .site-header-home .nav-dropdown summary {
+    padding: 3px 0;
+    font: inherit;
+  }
+
+  .site-header-home .nav-dropdown summary::after {
+    position: static;
+  }
+
+  .hero {
+    padding-block: 208px 24px;
+    background-position: right top;
+    background-size: max(100%, 470px) auto;
+  }
+
+  .hero::before {
+    background: linear-gradient(180deg, transparent 135px, #08152c 260px);
+  }
+
+  .new-year-greeting {
+    margin-bottom: 10px;
+  }
+
+  .hero .eyebrow,
+  .hero h1 {
+    margin-bottom: 10px;
+  }
+
+  .hero-subtitle,
+  .hero-description {
+    margin-bottom: 16px;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .hero-actions .button {
+    gap: 6px;
+    padding-inline: 8px;
+    font-size: .84rem;
+    text-align: center;
+  }
+
+  .hero-actions .button-primary {
+    grid-column: 1 / -1;
+  }
+
+  .hero-status {
+    margin-top: 16px;
+  }
+}
