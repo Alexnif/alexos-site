@@ -1,0 +1,31 @@
+.services-page {
+  width: min(760px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+.services-page section {
+  border-top: 1px solid #d5dadf;
+  padding: 28px 0;
+  scroll-margin-top: 20px;
+}
+.services-page h1, .services-page h2, .services-page h3 {
+  letter-spacing: 0;
+  margin: 0 0 12px;
+  line-height: 1.14;
+}
+.services-page h1 { font-size: 40px; margin-bottom: 26px; }
+.services-page h2 { font-size: 30px; }
+.services-page h3 { font-size: 21px; margin-top: 28px; }
+.services-page p, .services-page li { line-height: 1.55; }
+.services-page ol { padding-left: 24px; }
+.services-page li + li { margin-top: 10px; }
+.services-page .button { min-width: 0; min-height: 44px; margin: 0; max-width: 100%; }
+.service-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.service-phase { color: #885014; font-weight: 700; }
+.service-note { border-left: 3px solid #bf7a36; padding-left: 14px; }
+@media (max-width: 520px) {
+  .services-page { width: calc(100% - 32px); padding-top: 28px; }
+  .services-page h1 { font-size: 32px; }
+  .services-page h2 { font-size: 25px; }
+  .services-page h3 { font-size: 19px; }
+}
