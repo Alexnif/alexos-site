@@ -14,8 +14,8 @@
 .updates-list li + li { margin-top: 16px; }
 .updates-entry .updates-list { margin-bottom: 24px; }
 .updates-poster { width: min(100%, 560px); margin: 28px auto; }
-.updates-poster a { display: block; }
-.updates-poster img { display: block; width: 100%; height: auto; aspect-ratio: 1122 / 1402; }
+.updates-poster a { display: block; width: 100%; max-width: 100%; }
+.updates-poster img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 1122 / 1402; }
 .updates-poster figcaption { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.6; text-align: center; }
 .updates-caution a { color: var(--cyan-bright); text-decoration: underline; text-underline-offset: 3px; }
 .updates-caution { border-left: 3px solid var(--amber); padding-left: 16px; }
